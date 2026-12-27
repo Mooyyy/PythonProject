@@ -5,15 +5,16 @@ dbcon = DbConnection()
 
 # USER SELECTION
 def menuSelection():
-    sel = int(input("1.) View Records\n2.) Insert into Records\n\nEnter number of selected option: "))
+    sel = int(input("1.) View Records\n2.) Insert into Records\n3.) Update Employee record\n\nEnter number of selected option: "))
     match sel:
         case 1:
             get_employees()
         case 2:
             insert_employees()
+        case 3:
+            update_employees()
         case _:
             print("Invalid Selection")
-
 
 # SELECT * RECORD FROM USER_TEST TBL
 def get_employees():
@@ -53,4 +54,28 @@ def insert_employees():
     cursor.close()
     connection.close()
 
+# UPDATE RECORD IN USER_TEST TBL
+def update_employees():
+    connection = dbcon.connect()
+    cursor = connection.cursor()
+
+    empID = input("Enter Employee ID to update: ")
+    firstName = input("Enter new First Name: ")
+    LastName = input("Enter new Last Name: ")
+    email = input("Enter new Email: ")
+
+    sql="""
+        UPDATE User_Test
+        SET FirstName=%s, LastName=%s, Email=%s
+        WHERE EmployeeID=%s
+    """
+
+    val = (firstName, LastName, email, empID)
+    cursor.execute(sql, val)
+    connection.commit()
+
+    print("User updated successfully!")
+
+    cursor.close()
+    connection.close()
 menuSelection()
