@@ -5,7 +5,7 @@ dbcon = DbConnection()
 
 # USER SELECTION
 def menuSelection():
-    sel = int(input("1.) View Records\n2.)Insert into Records\n\nEnter number of selected option: "))
+    sel = int(input("1.) View Records\n2.) Insert into Records\n\nEnter number of selected option: "))
     match sel:
         case 1:
             get_employees()
@@ -39,14 +39,16 @@ def insert_employees():
     email = input("Enter Email: ")
 
     sql="""
-        INSERT INTO USER_TEST(EmployeeID, FirstName, LastName, Email, CreatedAt)
-        VALUES ('', %s, %s, %s, '')
+        INSERT INTO User_Test(FirstName, LastName, Email)
+        VALUES (%s, %s, %s)
     """
 
     val = (firstName, LastName, email)
+    cursor.execute(sql, val)
     connection.commit()
 
     print("User inserted successfully!")
+    print("Generated Employee ID: ", cursor.lastrowid)
 
     cursor.close()
     connection.close()
