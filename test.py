@@ -80,6 +80,7 @@ def update_employees():
     cursor.close()
     connection.close()
 
+# DELETE RECORD IN USER_TEST TBL
 def delete_employees():
     connection = dbcon.connect()
     cursor = connection.cursor()
