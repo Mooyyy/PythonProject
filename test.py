@@ -1,11 +1,10 @@
 from DbConnection import DbConnection
 
-
 dbcon = DbConnection()
 
 # USER SELECTION
 def menuSelection():
-    sel = int(input("1.) View Records\n2.) Insert into Records\n3.) Update Employee record\n\nEnter number of selected option: "))
+    sel = int(input("1.) View Records\n2.) Insert into Records\n3.) Update Employee record\n4.) Delete Employee Record\n\nEnter number of selected option: "))
     match sel:
         case 1:
             get_employees()
@@ -13,6 +12,8 @@ def menuSelection():
             insert_employees()
         case 3:
             update_employees()
+        case 4:
+            delete_employees()
         case _:
             print("Invalid Selection")
 
@@ -75,6 +76,29 @@ def update_employees():
     connection.commit()
 
     print("User updated successfully!")
+
+    cursor.close()
+    connection.close()
+
+def delete_employees():
+    connection = dbcon.connect()
+    cursor = connection.cursor()
+
+    empID = input("Enter Employee ID to delete: ")
+
+    sql="""
+        DELETE FROM User_Test
+        WHERE EmployeeID=%s"""
+
+    val = (empID,)
+
+    cursor.execute(sql, val)
+    connection.commit()
+
+    if cursor.rowcount > 0:
+        print("User deleted successfully!")
+    else:
+        print("No user found with the given Employee ID.")
 
     cursor.close()
     connection.close()
