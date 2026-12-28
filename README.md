@@ -125,8 +125,6 @@ Potential enhancements for this project:
 
 ---
 
-**Author:** [Your Name]
-
 **Project:** Python MySQL CRUD Application
 
 **Purpose:** Learning and practicing Python database integration.
