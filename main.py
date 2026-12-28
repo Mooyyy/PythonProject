@@ -103,4 +103,5 @@ def delete_employees():
 
     cursor.close()
     connection.close()
+
 menuSelection()
